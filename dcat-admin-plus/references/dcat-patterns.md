@@ -77,6 +77,37 @@ return Grid::make(new Model(), function (Grid $grid) {
 
 Prefer `quickSearch()` for common fuzzy search fields and panel filters for explicit advanced conditions.
 
+### Cloud Storage Images (COS/OSS/S3)
+
+When images are stored in cloud storage (e.g., Tencent COS, Alibaba OSS, AWS S3), use `display()` to generate the full URL first, then chain `image()` to render:
+
+```php
+use Illuminate\Support\Facades\Storage;
+
+// Tencent COS
+$grid->column('image', '图片')->display(function ($value) {
+    return Storage::disk('cos')->url($value);
+})->image();
+
+// Alibaba OSS
+$grid->column('image', '图片')->display(function ($value) {
+    return Storage::disk('oss')->url($value);
+})->image();
+
+// AWS S3
+$grid->column('image', '图片')->display(function ($value) {
+    return Storage::disk('s3')->url($value);
+})->image();
+```
+
+This pattern stores relative paths in the database (e.g., `images/xxx.png`) and generates full URLs dynamically for display. The same pattern works for `Show` pages:
+
+```php
+$show->field('image', '图片')->unescape()->as(function ($value) {
+    return '<img src="' . Storage::disk('cos')->url($value) . '" width="300">';
+});
+```
+
 ## Form
 
 ```php

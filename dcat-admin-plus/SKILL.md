@@ -149,6 +149,7 @@ Before implementing the form handler, inspect the target model and migration for
 
 ## References
 
+- Official documentation: https://dcat-admin.com/books/dcatplus-admin/#/
 - Read `references/dcat-patterns.md` for compact syntax patterns and project-specific examples.
 - Read `references/dcatplus-demo.md` for patterns extracted from `ycookies/dcatplus-demo`, including advanced Grid, Form, modal, LazyRenderable, layout, widget, and extension examples.
 - Read `references/project-admin-map.md` for the admin discovery workflow, stable entry points, representative examples, and maintenance rules.

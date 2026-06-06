@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Admin\Controllers;
+
+use App\Models\{{ model }};
+use Dcat\Admin\Form;
+use Dcat\Admin\Grid;
+use Dcat\Admin\Show;
+use Dcat\Admin\Http\Controllers\AdminController;
+use Dcat\Admin\Layout\Content;
+
+class {{ controller }} extends AdminController
+{
+    public function index(Content $content)
+    {
+        return $content
+            ->header('{{ title }}')
+            ->description('列表')
+            ->breadcrumb(['text' => '列表', 'url' => ''])
+            ->body($this->grid());
+    }
+
+    protected function grid()
+    {
+        return Grid::make(new {{ model }}(), function (Grid $grid) {
+            $grid->column('id')->sortable();
+
+            // TODO: Replace with business fields.
+            $grid->column('name', '名称');
+            $grid->column('created_at')->date('Y-m-d');
+
+            $grid->quickSearch(['name'])->placeholder('请输入关键字');
+            $grid->setActionClass(Grid\Displayers\Actions::class);
+
+            $grid->filter(function (Grid\Filter $filter) {
+                $filter->panel();
+                $filter->expand(false);
+                $filter->like('name', '名称')->width(3)->placeholder('请输入名称');
+            });
+        });
+    }
+
+    protected function detail($id)
+    {
+        return Show::make($id, new {{ model }}(), function (Show $show) {
+            $show->field('id');
+
+            // TODO: Replace with business fields.
+            $show->field('name', '名称');
+            $show->field('created_at');
+            $show->field('updated_at');
+        });
+    }
+
+    protected function form()
+    {
+        return Form::make(new {{ model }}(), function (Form $form) {
+            $form->display('id');
+
+            // TODO: Replace with business fields.
+            $form->text('name', '名称')->required();
+
+            $form->display('created_at');
+            $form->display('updated_at');
+        });
+    }
+}

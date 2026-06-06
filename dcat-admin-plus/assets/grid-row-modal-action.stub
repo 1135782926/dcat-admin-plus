@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Admin\Actions\Grid;
+
+use App\Admin\Forms\{{ form }};
+use Dcat\Admin\Grid\RowAction;
+use Dcat\Admin\Widgets\Modal;
+
+class {{ action }} extends RowAction
+{
+    protected $title = '{{ title }}';
+
+    public function render()
+    {
+        $form = {{ form }}::make()->payload([
+            'id' => $this->getKey(),
+        ]);
+
+        return Modal::make()
+            ->lg()
+            ->title($this->title)
+            ->body($form)
+            ->button($this->title);
+    }
+}

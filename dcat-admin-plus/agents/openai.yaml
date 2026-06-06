@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dcat Admin Plus"
+  short_description: "Dcat-plus Admin project guide"
+  default_prompt: "Use $dcat-admin-plus to create or review Dcat-plus Admin controllers, routes, grids, forms, widgets, admin APIs, and project conventions."

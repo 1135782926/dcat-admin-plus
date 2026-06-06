@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Admin\Forms;
+
+use App\Models\{{ model }};
+use Dcat\Admin\Contracts\LazyRenderable;
+use Dcat\Admin\Traits\LazyWidget;
+use Dcat\Admin\Widgets\Form;
+
+class {{ form }} extends Form implements LazyRenderable
+{
+    use LazyWidget;
+
+    public function handle(array $input)
+    {
+        $id = $input['id'] ?? null;
+
+        if (! $id) {
+            return $this->error('参数错误');
+        }
+
+        $model = {{ model }}::query()->find($id);
+
+        if (! $model) {
+            return $this->error('数据不存在');
+        }
+
+        // TODO: Replace with business logic.
+        // Example:
+        // $model->update([
+        //     'status' => $input['status'],
+        //     'audit_remark' => $input['remark'] ?? null,
+        //     'audit_at' => now(),
+        //     'audit_admin_id' => admin_user()->id,
+        // ]);
+
+        return $this
+            ->success('{{ success_message }}')
+            ->refresh();
+    }
+
+    public function form()
+    {
+        $this->radio('status', '审核结果')
+            ->options([
+                1 => '通过',
+                2 => '拒绝',
+            ])
+            ->required();
+
+        $this->textarea('remark', '审核备注');
+
+        $this->hidden('id');
+    }
+
+    public function default()
+    {
+        return [
+            'status' => 1,
+            'remark' => '',
+        ];
+    }
+}
